@@ -1,0 +1,174 @@
+/* General app container */
+.App {
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f9f9f9, #ffffff);
+  min-height: 100vh;
+}
+
+/* Filter and cart section */
+.filtered-cart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.filtered-cart label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.filtered-cart select {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: 2px solid #4cafef;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filtered-cart select:hover {
+  background: #e8f4ff;
+}
+
+/* Recipe list grid */
+.recepie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+/* Recipe card */
+.recipe-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+}
+
+.recipe-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Card image */
+.recipe-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.recipe-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Text */
+.recipe-card h4 {
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.recipe-card p {
+  font-size: 0.95rem;
+  margin: 3px 0;
+  color: #555;
+}
+
+/* Button */
+.recipe-card button {
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #4cafef;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect */
+.recipe-card button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: 50%;
+  left: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.recipe-card button:hover::after {
+  width: 300%;
+  height: 300%;
+}
+
+.recipe-card button:hover {
+  background: #3a9bdc;
+  transform: translateY(-2px);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .filtered-cart {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .recipe-card img {
+    height: 140px;
+  }
+
+  .recipe-card h4 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding: 10px;
+  }
+
+  .recipe-card {
+    padding: 12px;
+  }
+
+  .recipe-card button {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+}
